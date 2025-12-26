@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools"
+
+[project]
+name = "todo-console-app"
+version = "0.1.0"
+description = "A console-based todo application with in-memory storage"
+readme = "README.md"
+requires-python = ">=3.13"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+todo-app = "src.main:main"
+
+[project.urls]
+"Homepage" = "https://github.com/username/todo-console-app"
+"Bug Reports" = "https://github.com/username/todo-console-app/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ['E203', 'W503']
